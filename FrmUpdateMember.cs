@@ -22,7 +22,7 @@ namespace FrmClubRegistration
 
         private void DisplayGender()
         {
-            string[] gender = { "Male", "Female", "Bakla", "Tomboy" };
+            string[] gender = { "Male", "Female" };
             cbGender.Items.AddRange(gender);
             cbGender.SelectedIndex = 0;
         }
@@ -38,6 +38,7 @@ namespace FrmClubRegistration
             string Program = cbProgram.Text;
 
             clubRegistrationQuery.UpdateStudent(StudentID, FirstName, MiddleName, LastName, Age, Gender, Program);
+            MessageBox.Show("Student information updated successfully.", "Update Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void cbStudentId_SelectedIndexChanged(object sender, EventArgs e)

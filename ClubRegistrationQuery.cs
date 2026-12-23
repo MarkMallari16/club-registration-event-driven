@@ -19,7 +19,7 @@ namespace FrmClubRegistration
 
         public ClubRegistrationQuery()
         {
-            connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\markm\source\repos\FrmClubRegistration\ClubDB.mdf;Integrated Security=True";
+            connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\malla\Downloads\FrmClubRegistration\ClubDB.mdf;Integrated Security=True";
             sqlConnect = new SqlConnection(connectionString);
             dataTable = new DataTable();
             bindingSource = new BindingSource();

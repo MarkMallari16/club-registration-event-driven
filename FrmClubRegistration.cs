@@ -14,22 +14,6 @@ namespace FrmClubRegistration
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
-        private void DisplayProgram()
-        {
-            string[] programs = { "BS in Hopitality Management", "BS in Information Technology",
-                "BS in Computer Science", "BS in Computer Engineering", "BS in Tourism Management" };
-            cbProgram.Items.AddRange(programs);
-            cbProgram.SelectedIndex = 0;
-
-        }
-
-        private void DisplayGender()
-        {
-            string[] gender = { "Male", "Female", "Bakla", "Tomboy" };
-            cbGender.Items.AddRange(gender);
-            cbGender.SelectedIndex = 0;
-        }
-
         private void RefreshListOfClubMembers()
         {
             clubRegistrationQuery.DisplayList();
@@ -38,9 +22,18 @@ namespace FrmClubRegistration
 
         private void FrmClubRegistration_Load(object sender, EventArgs e)
         {
-            DisplayGender();
-            DisplayProgram();
+            string[] programs = {  "BS in Information Technology",
+                "BS in Computer Science", "BS in Computer Engineering", "BS in Tourism Management", "BS in Hopitality Management", "BS in Business  Administration"};
+            cbProgram.Items.AddRange(programs);
+
+            string[] gender = { "Male", "Female"};
+            cbGender.Items.AddRange(gender);
+
+            cbGender.SelectedIndex = 0;
+            cbProgram.SelectedIndex = 0;
             clubRegistrationQuery = new ClubRegistrationQuery();
+
+            clubRegistrationQuery.DeleteAllStudents();
             RefreshListOfClubMembers();
         }
 
@@ -61,7 +54,9 @@ namespace FrmClubRegistration
 
             clubRegistrationQuery.RegisterStudent(RegistrationID(), StudentId, FirstName, MiddleName, LastName, Age, Gender, Program);
             RefreshListOfClubMembers();
-            ClearAllFields();
+            MessageBox.Show("Student registered successfully.", "Registration Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            Clear();
         }
 
         private void BtnRefresh_Click(object sender, EventArgs e)
@@ -76,7 +71,7 @@ namespace FrmClubRegistration
             RefreshListOfClubMembers();
         }
 
-        private void ClearAllFields()
+        private void Clear()
         {
             txtStudentId.Text = string.Empty;
             txtLastName.Text = string.Empty;
@@ -86,26 +81,6 @@ namespace FrmClubRegistration
             txtAge.Text = string.Empty;
             cbGender.SelectedIndex = -1;
             cbProgram.SelectedIndex = -1;
-        }
-
-        private void BtnDelete_Click(object sender, EventArgs e)
-        {
-            DialogResult result = MessageBox.Show(
-                "Are you sure you want to delete ALL student records?",
-                "Confirm Delete",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-
-            if (result == DialogResult.Yes)
-            {
-                clubRegistrationQuery.DeleteAllStudents();
-
-                MessageBox.Show("All records deleted successfully!");
-
-                clubRegistrationQuery.DisplayList();
-                dataGridView.DataSource = clubRegistrationQuery.bindingSource;
-            }
         }
     }
 }
